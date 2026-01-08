@@ -1,0 +1,7 @@
+# https://www.robotstxt.org/robotstxt.html
+# Standard robots.txt - any custom directives added by hosting/CDN should be removed
+User-agent: *
+Disallow:
+
+# Sitemap location
+Sitemap: https://codinzy.com/sitemap.xml

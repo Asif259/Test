@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Google tag (gtag.js) - Deferred to avoid blocking page load -->
+    <script>
+      // Defer Google Analytics loading until after page load
+      window.addEventListener('load', function() {
+        // Load gtag.js script dynamically
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-204MPDKEMX';
+        document.head.appendChild(script);
+        
+        // Initialize gtag after script loads
+        script.onload = function() {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-204MPDKEMX');
+        };
+      });
+    </script>
+    
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '908810192887612');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=908810192887612&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+    
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/img/favicon.png?v=20241025" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#4A90E2" />
+    <meta name="facebook-domain-verification" content="aqqwqfm9fvigbeqrt47m082810k32h" />
+    
+    <!-- Preconnect to critical origins for faster connection establishment -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Preconnect to Stripe domains for faster payment processing -->
+    <link rel="preconnect" href="https://js.stripe.com" crossorigin>
+    <link rel="preconnect" href="https://m.stripe.network" crossorigin>
+    <!-- Preconnect to Cloudflare Insights -->
+    <link rel="preconnect" href="https://static.cloudflareinsights.com" crossorigin>
+    <!-- DNS prefetch for external resources to reduce latency -->
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+    <link rel="dns-prefetch" href="https://www.google-analytics.com">
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <link rel="dns-prefetch" href="https://connect.facebook.net">
+    <link rel="dns-prefetch" href="https://www.facebook.com">
+    <link rel="dns-prefetch" href="https://embed.tawk.to">
+    <!-- Content Security Policy for localhost development -->
+    <!-- Content-Security-Policy is handled by NGINX -->
+    <meta
+      name="description"
+      content="Empower your child with essential skills for the future. Codinzy offers engaging, award-winning project-based courses in AI and coding, from Scratch to Python. Our 1-on-1 personalized curriculum helps kids build a portfolio of their own games, apps and websites."
+    />
+    <meta name="keywords" content="kids coding, programming for children, coding education, learn to code, robotics for kids, technology education, coding games, STEM education" />
+    <meta name="author" content="Codinzy Team" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="Codinzy: Best Online AI & Coding Courses for Kids & Teens" />
+    <meta property="og:description" content="Empower your child with essential skills for the future. Codinzy offers engaging, award-winning project-based courses in AI and coding, from Scratch to Python. Our 1-on-1 personalized curriculum helps kids build a portfolio of their own games, apps and websites." />
+    <meta property="og:site_name" content="Codinzy" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="geo.region" content="US-WY" />
+    <meta name="geo.placename" content="Sheridan, Wyoming" />
+    <meta name="geo.position" content="44.7972;-106.9561" />
+    <meta name="ICBM" content="44.7972, -106.9561" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://codinzy.com" />
+    <meta property="og:image" content="%PUBLIC_URL%/img/favicon.png?v=20241025" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Codinzy: Best Online AI & Coding Courses for Kids & Teens" />
+    <meta name="twitter:description" content="Empower your child with essential skills for the future. Codinzy offers engaging, award-winning project-based courses in AI and coding, from Scratch to Python. Our 1-on-1 personalized curriculum helps kids build a portfolio of their own games, apps and websites." />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/img/favicon.png?v=20241025" />
+    <!--
+      manifest.json provides metadata used when your web app is installed on a
+      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
+    -->
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <!--
+      Notice the use of %PUBLIC_URL% in the tags above.
+      It will be replaced with the URL of the `public` folder during the build.
+      Only files inside the `public` folder can be referenced from the HTML.
+
+      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
+      work correctly both with client-side routing and a non-root public URL.
+      Learn how to configure a non-root public URL by running `npm run build`.
+    -->
+    <title>Codinzy: Best Online AI & Coding Courses for Kids & Teens</title>
+    
+    <!-- Critical CSS - Inline for faster LCP -->
+    <style>
+      /* Critical above-the-fold styles */
+      body { margin: 0; font-family: "Nunito", sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+      #root { min-height: 100vh; }
+      /* Prevent layout shift for hero section */
+      .hero-section { min-height: 100vh; display: flex; align-items: center; }
+      /* Critical hero text styles - inline to prevent render delay */
+      h1 { font-weight: 800; line-height: 1.25; margin: 0; }
+      /* Prevent FOUC */
+      .font-nunito { font-family: "Nunito", sans-serif; }
+      /* Optimize LCP element */
+      .hero-text { will-change: transform; contain: layout style paint; }
+    </style>
+    
+    <!-- Structured Data for Business -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Codinzy LLC",
+      "url": "https://codinzy.com",
+      "logo": "https://codinzy.com/img/favicon.png?v=20241025",
+      "description": "Empower your child with essential skills for the future. Codinzy offers engaging, award-winning project-based courses in AI and coding, from Scratch to Python.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "30 N GOULD ST STE R",
+        "addressLocality": "Sheridan",
+        "addressRegion": "WY",
+        "addressCountry": "United States",
+        "postalCode": "82801"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "email": "support@codinzy.com",
+        "telephone": "+15312168595"
+      },
+      "sameAs": [
+        "https://codinzy.com",
+        "https://www.facebook.com/codinzy.education",
+        "https://www.youtube.com/@codinzy"
+      ]
+    }
+    </script>
+    
+    <!-- Google Fonts - Preconnect for faster DNS resolution -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Google Fonts - Preload removed (URL was incorrect, fonts load via CSS) -->
+    
+    <!-- Google Fonts - Load asynchronously with font-display=swap to prevent render blocking -->
+    <!-- Roboto & Noto Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+    <!-- Nunito (used globally) - Critical for LCP -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <!-- Poppins (for Homepage) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    
+    <!-- Font Awesome removed - using tree-shakeable @fortawesome/react-fontawesome instead -->
+    <!-- This saves ~18 KiB of unused CSS -->
+    
+    <!-- Script to handle async CSS loading fallback -->
+    <script>
+      /*! loadCSS. [c]2017 Filament Group, Inc. MIT License */
+      (function(w){"use strict";if(!w.loadCSS){w.loadCSS=function(){}}
+      var loadCSS=function(href,media,rel){var doc=w.document;var ss=doc.createElement("link");var ref;if(rel){ref=rel}else{ref=doc.getElementsByTagName("style")[0]||doc.head.children[doc.head.children.length-1]}
+      var sheets=doc.styleSheets;ss.rel="stylesheet";ss.href=href;ss.media="only x";function cb(){ss.media=media||"all"}
+      if(ref.parentNode){ref.parentNode.insertBefore(ss,ref.nextSibling)}
+      ss.onloadcssdefined=cb;cb();return ss}
+      w.loadCSS=loadCSS})(typeof global!=="undefined"?global:this);
+    </script>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    <!--
+      This HTML file is a template.
+      If you open it directly in the browser, you will see an empty page.
+
+      You can add webfonts, meta tags, or analytics to this file.
+      The build step will place the bundled scripts into the <body> tag.
+
+      To begin the development, run `npm start` or `yarn start`.
+      To create a production bundle, use `npm run build` or `yarn build`.
+    -->
+    
+    <!--Start of Tawk.to Script - Loaded via React component to avoid CSP issues-->
+    <!--End of Tawk.to Script-->
+  </body>
+</html>

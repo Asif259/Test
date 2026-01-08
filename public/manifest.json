@@ -1,0 +1,28 @@
+{
+  "short_name": "Codinzy",
+  "name": "Codinzy: Best Online AI & Coding Courses for Kids & Teens",
+  "description": "Empower your child with essential skills for the future. Codinzy offers engaging, award-winning project-based courses in AI and coding, from Scratch to Python. Our 1-on-1 personalized curriculum helps kids build a portfolio of their own games, apps and websites.",
+  "icons": [
+    {
+      "src": "img/favicon.png",
+      "sizes": "any",
+      "type": "image/png"
+    },
+    {
+      "src": "logo192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "logo512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#4A90E2",
+  "background_color": "#ffffff",
+  "categories": ["education", "games", "kids"],
+  "lang": "en"
+}

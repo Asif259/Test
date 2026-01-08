@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dodo Payments - Secure Payment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .payment-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #718096;
+            margin-bottom: 30px;
+        }
+        
+        .payment-details {
+            background: #f7fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .detail-row:last-child {
+            margin-bottom: 0;
+        }
+        
+        .detail-label {
+            color: #4a5568;
+            font-weight: 500;
+        }
+        
+        .detail-value {
+            color: #2d3748;
+            font-weight: 600;
+        }
+        
+        .payment-methods {
+            margin-bottom: 30px;
+        }
+        
+        .method-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 20px;
+        }
+        
+        .method-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+        }
+        
+        .method-option {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .method-option:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+        
+        .method-option.selected {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+        
+        .method-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        
+        .method-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: #4a5568;
+        }
+        
+        .pay-button {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+        
+        .pay-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .pay-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .security-note {
+            font-size: 12px;
+            color: #718096;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .success {
+            display: none;
+            text-align: center;
+        }
+        
+        .success-icon {
+            width: 60px;
+            height: 60px;
+            background: #48bb78;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+        
+        .error {
+            display: none;
+            background: #fed7d7;
+            color: #c53030;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="payment-container">
+        <div class="logo">🦤</div>
+        <h1 class="title">Dodo Payments</h1>
+        <p class="subtitle">Secure Payment Processing</p>
+        
+        <div class="payment-details">
+            <div class="detail-row">
+                <span class="detail-label">Amount:</span>
+                <span class="detail-value" id="amount">$0.00</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Description:</span>
+                <span class="detail-value" id="description">Course Payment</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Customer:</span>
+                <span class="detail-value" id="customer">Student</span>
+            </div>
+        </div>
+        
+        <div class="payment-methods">
+            <h3 class="method-title">Choose Payment Method</h3>
+            <div class="method-options">
+                <div class="method-option" data-method="card">
+                    <div class="method-icon">💳</div>
+                    <div class="method-name">Card</div>
+                </div>
+                <div class="method-option" data-method="bank">
+                    <div class="method-icon">🏦</div>
+                    <div class="method-name">Bank Transfer</div>
+                </div>
+                <div class="method-option" data-method="wallet">
+                    <div class="method-icon">📱</div>
+                    <div class="method-name">Digital Wallet</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="error" id="error"></div>
+        
+        <button class="pay-button" id="payButton" onclick="processPayment()">
+            Complete Payment
+        </button>
+        
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Processing your payment...</p>
+        </div>
+        
+        <div class="success" id="success">
+            <div class="success-icon">✓</div>
+            <h3>Payment Successful!</h3>
+            <p>Your payment has been processed successfully.</p>
+            <p style="margin-top: 15px; font-size: 14px; color: #718096;">
+                This window will close automatically in a few seconds.
+            </p>
+        </div>
+        
+        <div class="security-note">
+            <span>🔒</span>
+            <span>256-bit SSL encryption</span>
+        </div>
+    </div>
+
+    <script>
+        let selectedMethod = null;
+        let paymentId = null;
+        
+        // Get payment ID from URL
+        const pathParts = window.location.pathname.split('/');
+        paymentId = pathParts[pathParts.length - 2];
+        
+        // Load payment details (mock data)
+        function loadPaymentDetails() {
+            // In a real implementation, this would fetch from the backend
+            const mockData = {
+                amount: '$25.00',
+                description: 'Course Payment - Test Course',
+                customer: 'Test Student'
+            };
+            
+            document.getElementById('amount').textContent = mockData.amount;
+            document.getElementById('description').textContent = mockData.description;
+            document.getElementById('customer').textContent = mockData.customer;
+        }
+        
+        // Handle payment method selection
+        document.querySelectorAll('.method-option').forEach(option => {
+            option.addEventListener('click', () => {
+                document.querySelectorAll('.method-option').forEach(opt => opt.classList.remove('selected'));
+                option.classList.add('selected');
+                selectedMethod = option.dataset.method;
+            });
+        });
+        
+        // Process payment
+        function processPayment() {
+            if (!selectedMethod) {
+                showError('Please select a payment method');
+                return;
+            }
+            
+            showLoading();
+            
+            // Simulate payment processing
+            setTimeout(() => {
+                // Simulate 90% success rate
+                if (Math.random() > 0.1) {
+                    showSuccess();
+                    notifyParent('success');
+                } else {
+                    showError('Payment failed. Please try again.');
+                    hideLoading();
+                }
+            }, 3000);
+        }
+        
+        function showLoading() {
+            document.getElementById('payButton').style.display = 'none';
+            document.getElementById('loading').style.display = 'block';
+        }
+        
+        function hideLoading() {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('payButton').style.display = 'block';
+        }
+        
+        function showSuccess() {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('success').style.display = 'block';
+            
+            // Close window after 3 seconds
+            setTimeout(() => {
+                window.close();
+            }, 3000);
+        }
+        
+        function showError(message) {
+            const errorDiv = document.getElementById('error');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                errorDiv.style.display = 'none';
+            }, 5000);
+        }
+        
+        function notifyParent(status) {
+            // Notify parent window about payment status
+            if (window.opener) {
+                window.opener.postMessage({
+                    type: 'dodo_payment_status',
+                    status: status,
+                    paymentId: paymentId
+                }, '*');
+            }
+        }
+        
+        // Initialize
+        loadPaymentDetails();
+        
+        // Listen for messages from parent window
+        window.addEventListener('message', (event) => {
+            if (event.data.type === 'dodo_payment_close') {
+                window.close();
+            }
+        });
+    </script>
+</body>
+</html>
