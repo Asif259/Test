@@ -151,18 +151,18 @@ function Navbar({ isTransparent = false }) {
 
             {/* Desktop Right Side Buttons - Pushed to right by justify-between on parent */}
             <div className="hidden lg:flex items-center space-x-4">
-              <button
-                onClick={() => handleDemoAction("Login")}
+              <Link
+                to="/login"
                 className="text-gray-700 hover:text-primary font-semibold transition-colors duration-200 cursor-pointer"
               >
                 Login
-              </button>
-              <button
-                onClick={() => handleDemoAction("Free Lesson Registration")}
+              </Link>
+              <Link
+                to="/register"
                 className="px-5 py-2 text-primary border border-primary rounded-md font-semibold hover:bg-primary hover:text-white hover:border-primary-dark transition-all duration-300 flex items-center gap-2 cursor-pointer"
               >
                 Free Lesson
-              </button>
+              </Link>
             </div>
 
             {/* Mobile Menu Button */}
@@ -204,20 +204,22 @@ function Navbar({ isTransparent = false }) {
               </div>
 
               <div className="mt-auto space-y-4 pt-6 border-t border-gray-100">
-                <button
-                  onClick={() => handleDemoAction("Login")}
+                <Link
+                  to="/login"
                   className="w-full flex items-center justify-center space-x-2 px-4 py-3 border-2 border-gray-200 rounded-xl text-gray-700 font-semibold hover:border-primary hover:text-primary transition-colors duration-200"
+                  onClick={closeMobileMenu}
                 >
                   <User className="w-5 h-5" />
                   <span>Login</span>
-                </button>
-                <button
-                  onClick={() => handleDemoAction("Free Lesson Registration")}
-                  className="w-full flex items-center justify-center space-x-2 px-4 py-3 text-white font-semibold hover:bg-primary-dark transition-colors duration-200"
+                </Link>
+                <Link
+                  to="/register"
+                  className="w-full flex items-center justify-center space-x-2 px-4 py-3 text-white font-semibold hover:bg-primary-dark transition-colors duration-200 bg-primary rounded-xl"
+                  onClick={closeMobileMenu}
                 >
                   <Zap className="w-5 h-5" />
                   <span>Free Lesson</span>
-                </button>
+                </Link>
               </div>
             </div>
           </div>

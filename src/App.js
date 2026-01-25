@@ -4,9 +4,10 @@ import { Toaster } from "react-hot-toast";
 import Navbar from "./components/Navbar";
 import Homepage from "./components/Homepage";
 import PageNotFound from "./components/PageNotFound";
+import Login from "./components/Login";
+import JoinClass from "./components/Register";
 import { LoadingProvider } from "./context/LoadingContext";
 import ErrorBoundary from "./components/ErrorBoundary";
-import LoadingSpinner from "./components/ui/LoadingSpinner";
 import "./App.css";
 
 function App() {
@@ -18,6 +19,10 @@ function App() {
             <Routes>
               {/* Homepage Route */}
               <Route path="/" element={<><Navbar isTransparent /><Homepage /></>} />
+
+              {/* Auth Routes */}
+              <Route path="/login" element={<><Navbar /><Login /></>} />
+              <Route path="/register" element={<><Navbar /><JoinClass /></>} />
 
               {/* 404 Page Not Found */}
               <Route path="*" element={<><Navbar /><PageNotFound /></>} />
